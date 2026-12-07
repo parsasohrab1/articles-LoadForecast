@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+src/*.egg-info/
+data/raw/
+data/processed/
+outputs/*.png
+outputs/_evidence_*.txt
+!outputs/.gitkeep
+!outputs/evidence.json
+!outputs/EVIDENCE.md
+.DS_Store

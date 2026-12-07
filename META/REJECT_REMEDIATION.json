@@ -1,0 +1,20 @@
+{
+  "reject_id": "APEN-D-26-30617",
+  "remediation": "APEN low-priority screening: remap to IJF; loadrecal package shipped; UCI public-data TRL5 pending verified download",
+  "host": "International Journal of Forecasting",
+  "affiliation": "Petro Pala Toos, Tehran, Iran",
+  "author": "Mohammad Parsa Sohrabi",
+  "email": "oil.ms.sohrabi@gmail.com",
+  "ms": "LoadRecal-REALDATA-manuscript.docx",
+  "figs": [
+    "f1.png",
+    "f2.png",
+    "f3.png",
+    "f4.png",
+    "f5.png",
+    "f6.png"
+  ],
+  "trl": 4,
+  "trl_note": "Synthetic protocol evidence; UCI download failed (BadZipFile/truncated)",
+  "repo": "https://github.com/parsasohrab1/articles-LoadForecast"
+}
