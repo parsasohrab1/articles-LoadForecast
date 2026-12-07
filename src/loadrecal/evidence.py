@@ -64,10 +64,10 @@ def _client_run(y: np.ndarray, t_idx: pd.DatetimeIndex, masks: dict, use_ridge: 
         s = summarise(y[test_m], r.lo[test_m], r.hi[test_m], mean_load)
         s["coverage_by_hour"] = by_hour(y[test_m], r.lo[test_m], r.hi[test_m], t[test_m])
         # monthly coverage
-        months = pd.DatetimeIndex(t_idx[test_m]).to_period("M")
+        month_labels = pd.DatetimeIndex(t_idx[test_m]).strftime("%Y-%m").to_numpy()
         month_cov = {}
-        for m in months.unique():
-            sel = (months == m).to_numpy()
+        for m in np.unique(month_labels):
+            sel = month_labels == m
             yy, lo, hi = y[test_m][sel], r.lo[test_m][sel], r.hi[test_m][sel]
             ok = np.isfinite(yy) & np.isfinite(lo) & np.isfinite(hi)
             if ok.any():
