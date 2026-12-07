@@ -11,7 +11,7 @@
 | Hourly aggregation + continuous-client filter | `data.py` | UCI 15-min → hourly kW protocol |
 | Day-ahead ridge / naive-24 forecasts | `forecast.py` | chronological 2012 fit; test MAE on held-out hours |
 | Fixed / rolling / adaptive / hour-scaled conformal intervals | `recalibrate.py` | client coverage, hour-of-day curve, interval score |
-| Public-data evidence run | `outputs/evidence.json` | 12 continuously active clients; fixed mean coverage ≈0.887; adaptive scaled γ=0.02 ≈0.898 |
+| Public-data evidence run | `outputs/evidence.json` | 30 continuously active clients; fixed mean coverage ≈0.887 |
 | Unit tests + CI | `tests/` + `.github/workflows/ci.yml` | 5 tests on every push |
 
 Reproduce: `python scripts/download_uci.py && python scripts/run_evidence.py --max-clients 30`
