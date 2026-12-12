@@ -1,0 +1,40 @@
+{
+  "product": "loadforecast",
+  "trl_claim": "TRL5 \u2014 integrated prototype validated on real Open Power System Data ENTSO-E transparency load series for Germany in a relevant operational-replay environment (hourly streaming forecast with conformal intervals, latency/drift/failure-case reporting), with external zero-shot validation on Austria and Netherlands load series. Not TSO dispatch deployment. Distinct from GridGuard/LoadRecal packs (different claim + series framing).",
+  "primary_dataset": "OPSD time_series DE_load_actual_entsoe_transparency",
+  "n_rows": 50208,
+  "temporal_heldout": {
+    "n": 7532,
+    "mae": 895.230895850948,
+    "rmse": 1179.3636931574815,
+    "mape": 1.725689978180961,
+    "interval_coverage": 0.8548858204992034,
+    "conformal_q": 1655.1976331244732,
+    "baseline_lag24_mae": 4059.142458842273,
+    "baseline_entsoe_da_mae": 1513.6087360594795
+  },
+  "operational_replay": {
+    "mean_infer_latency_ms": 0.0007988393521065254,
+    "drift_abserr_ratio_last_week_over_first_week": 0.9865066958549751,
+    "large_underforecast_events": 171,
+    "max_underforecast_mw": 3560.4875891987904
+  },
+  "external_validation": {
+    "AT": {
+      "country": "AT",
+      "n": 7535,
+      "mae": 26710.6400181337,
+      "rmse": 26745.63475266957,
+      "mape": 411.4850156356282,
+      "note": "DE-trained model applied zero-shot to engineered AT/NL features (external domain shift)"
+    },
+    "NL": {
+      "country": "NL",
+      "n": 7535,
+      "mae": 21220.511949122418,
+      "rmse": 21309.929310275646,
+      "mape": 178.68485878381367,
+      "note": "DE-trained model applied zero-shot to engineered AT/NL features (external domain shift)"
+    }
+  }
+}
