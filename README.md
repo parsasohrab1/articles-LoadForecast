@@ -1,29 +1,30 @@
-# LoadForecast — OPSD day-ahead / short-term load
+# LoadForecast — OPSD short-term load
 
-**Host note:** Product repository for the accompanying manuscript; TRL5 evidence below.
-
-**Author:** Mohammad Parsa Sohrabi <oil.ms.sohrabi@gmail.com>
+**Author:** Mohammad Parsa Sohrabi (محمد پارسا سهرابی) <oil.ms.sohrabi@gmail.com>  
 **Affiliation:** Petro Pala Toos, Tehran, Iran; Parsa International Group, Istanbul, Turkey
-**Slug:** `loadforecast`
 
-## TRL claim (honest)
+Integrated prototype for hourly one-step-ahead national load forecasting on Open Power System Data (OPSD) ENTSO-E transparency series, with split-conformal prediction intervals, operational-replay metrics, and zero-shot checks on Austria and Netherlands series.
 
-TRL5 — integrated prototype validated on real Open Power System Data ENTSO-E transparency load series for Germany in a relevant operational-replay environment (hourly streaming forecast with conformal intervals, latency/drift/failure-case reporting), with external zero-shot validation on Austria and Netherlands load series. Not TSO dispatch deployment. Distinct from GridGuard/LoadRecal packs (different claim + series framing).
+## Maturity (honest)
 
-## Evidence table
+**maturity level 5** — integrated prototype validated on real OPSD ENTSO-E Germany load in an operational-replay setting (streaming one-step-ahead forecast, conformal intervals, latency/drift/underforecast reporting), with external zero-shot evaluation on AT/NL. Not TSO dispatch deployment. Distinct from GridGuard / LoadRecal manuscript lines.
 
-| Evidence | Present | Location |
-|---|---|---|
-| Download script | yes | scripts/download_data.py |
-| Integrated prototype + results | yes | run.py, results/, figures/ |
-| Unit tests | yes | tests/ |
-| Held-out / temporal / LOO splits | yes | results.json |
-| External independent dataset/unit | yes | results.json external_validation |
-| Operational replay (latency/drift/failures) | yes | results.json operational_replay |
-| environment.lock | yes | environment.lock |
+## Evidence
 
-## One-command run
+| Evidence | Location |
+|---|---|
+| Download script | `scripts/download_data.py` |
+| Forecast pipeline + conformal | `src/loadforecast/pipeline.py` |
+| One-command regenerate | `run.py` |
+| Locked results | `results/results.json` |
+| Figures | `figures/` |
+| Unit tests | `tests/` |
+| Dependencies | `requirements.txt`, `environment.lock` |
+
+## Run
 
 ```bash
-python scripts/download_data.py && python run.py && python -m pytest -q
+python3 scripts/download_data.py && python3 run.py && python3 -m pytest -q
 ```
+
+Public data: [OPSD time series 60 min](https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv) (CC-BY 4.0).
